@@ -1,5 +1,9 @@
 # VeriPath
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?logo=node.js)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
+
 > *Turn "the AI says it works" into reproducible evidence that your app's real user journeys actually work.*
 
 **VeriPath** is a free, open-source, local-first browser testing and QA tool for web apps built by humans, AI coding agents, or both.
