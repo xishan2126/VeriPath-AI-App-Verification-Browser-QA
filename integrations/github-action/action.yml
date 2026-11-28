@@ -1,0 +1,46 @@
+name: 'VeriPath Browser Verification'
+description: 'Run deterministic VeriPath user-journey checks and upload redacted evidence artifacts'
+inputs:
+  config:
+    description: 'Path to veripath.config.yml'
+    required: false
+    default: 'veripath.config.yml'
+  url:
+    description: 'Optional target URL override'
+    required: false
+    default: ''
+  profile:
+    description: 'Optional VeriPath profile name'
+    required: false
+    default: ''
+  upload-artifacts:
+    description: 'Upload .veripath/runs evidence bundle as a workflow artifact'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Playwright Chromium
+      shell: bash
+      run: npx playwright install chromium
+
+    - name: Run VeriPath verification
+      shell: bash
+      run: |
+        ARGS=("run" "--config" "${{ inputs.config }}")
+        if [ -n "${{ inputs.url }}" ]; then
+          ARGS+=("--url" "${{ inputs.url }}")
+        fi
+        if [ -n "${{ inputs.profile }}" ]; then
+          ARGS+=("--profile" "${{ inputs.profile }}")
+        fi
+        npx veripath "${ARGS[@]}"
+
+    - name: Upload VeriPath evidence bundle
+      if: always() && inputs.upload-artifacts == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: veripath-evidence
+        path: .veripath/runs/
+        if-no-files-found: warn

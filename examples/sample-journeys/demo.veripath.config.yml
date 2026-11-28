@@ -1,0 +1,96 @@
+version: 1
+project:
+  name: veripath-demo
+  baseUrl: http://127.0.0.1:3456
+  allowedOrigins:
+    - http://127.0.0.1:3456
+  localServer:
+    command: node examples/demo-app/dist/bin.js
+    url: http://127.0.0.1:3456
+    timeoutMs: 15000
+
+browser:
+  engines: [chromium]
+  defaultTimeoutMs: 2000
+  actionTimeoutMs: 1500
+  viewports:
+    desktop: { width: 1280, height: 800 }
+    mobile: { width: 390, height: 844 }
+
+profiles:
+  passing:
+    journeys: [home-renders, sign-in-validation, create-project, responsive-home]
+  all-demo:
+    journeys: [home-renders, sign-in-validation, create-project, responsive-home, api-500-capture, slow-route-timeout, off-origin-redirect]
+
+journeys:
+  - id: home-renders
+    title: Home page renders
+    tags: [smoke, public]
+    steps:
+      - open: /
+      - expect:
+          url: "/"
+      - expect:
+          visible: main
+
+  - id: sign-in-validation
+    title: Sign-in rejects an empty form
+    tags: [smoke, auth]
+    steps:
+      - open: /login
+      - click:
+          role: button
+          name: "Sign in"
+      - expect:
+          visible: "Email is required"
+
+  - id: create-project
+    title: Create project submits to local API
+    tags: [smoke, forms]
+    steps:
+      - open: /projects/new
+      - fill:
+          target:
+            label: "Project name"
+          value: "Demo Launch"
+      - click:
+          role: button
+          name: "Create project"
+      - expect:
+          text: "Project created: Demo Launch"
+
+  - id: responsive-home
+    title: Home page renders cleanly on mobile viewport
+    tags: [responsive]
+    viewport: mobile
+    steps:
+      - open: /
+      - expect:
+          visible: main
+      - expect:
+          noHorizontalOverflow: true
+
+  - id: api-500-capture
+    title: Intentional API 500 failure fixture
+    tags: [failure-demo]
+    steps:
+      - open: /fail-page
+      - expect:
+          text: "API returned 500"
+      - expect:
+          response:
+            url: "/api/fail"
+            status: 200
+
+  - id: slow-route-timeout
+    title: Intentional slow route timeout fixture
+    tags: [failure-demo]
+    steps:
+      - open: /slow
+
+  - id: off-origin-redirect
+    title: Intentional cross-origin redirect blocked fixture
+    tags: [security-demo]
+    steps:
+      - open: /redirect-off-origin

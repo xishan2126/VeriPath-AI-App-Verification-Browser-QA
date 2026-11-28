@@ -1,0 +1,44 @@
+version: 1
+project:
+  name: react-vite-app
+  baseUrl: http://127.0.0.1:5173
+  allowedOrigins:
+    - http://127.0.0.1:5173
+  localServer:
+    command: pnpm dev --host 127.0.0.1 --port 5173
+    url: http://127.0.0.1:5173
+    timeoutMs: 30000
+
+browser:
+  engines: [chromium]
+  defaultTimeoutMs: 8000
+  actionTimeoutMs: 5000
+  viewports:
+    desktop: { width: 1440, height: 900 }
+    mobile: { width: 390, height: 844 }
+
+profiles:
+  quick:
+    journeys: [home-renders, responsive-home]
+
+journeys:
+  - id: home-renders
+    title: Vite app root renders main landmark
+    tags: [smoke]
+    steps:
+      - open: /
+      - expect:
+          url: "/"
+      - expect:
+          visible: main
+
+  - id: responsive-home
+    title: Mobile layout has no horizontal overflow
+    tags: [smoke, responsive]
+    viewport: mobile
+    steps:
+      - open: /
+      - expect:
+          visible: main
+      - expect:
+          noHorizontalOverflow: true

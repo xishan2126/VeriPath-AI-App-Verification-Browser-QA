@@ -1,0 +1,44 @@
+version: 1
+project:
+  name: nextjs-app
+  baseUrl: http://127.0.0.1:3000
+  allowedOrigins:
+    - http://127.0.0.1:3000
+  localServer:
+    command: pnpm dev --port 3000
+    url: http://127.0.0.1:3000
+    timeoutMs: 45000
+
+browser:
+  engines: [chromium]
+  defaultTimeoutMs: 8000
+  actionTimeoutMs: 5000
+  viewports:
+    desktop: { width: 1440, height: 900 }
+    mobile: { width: 390, height: 844 }
+
+profiles:
+  quick:
+    journeys: [home-renders, responsive-home]
+
+journeys:
+  - id: home-renders
+    title: Next.js home page renders
+    tags: [smoke]
+    steps:
+      - open: /
+      - expect:
+          url: "/"
+      - expect:
+          visible: main
+
+  - id: responsive-home
+    title: Mobile home page avoids horizontal overflow
+    tags: [smoke, responsive]
+    viewport: mobile
+    steps:
+      - open: /
+      - expect:
+          visible: main
+      - expect:
+          noHorizontalOverflow: true

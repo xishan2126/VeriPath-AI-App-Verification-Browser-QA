@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @veripath/runner exec playwright install chromium --with-deps
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Run unit and integration tests
+        run: pnpm test
+
+      - name: Run CLI demo verification and verify report bundle
+        if: matrix.node-version == 22
+        run: |
+          node apps/cli/dist/bin.js doctor --config examples/sample-journeys/demo.veripath.config.yml
+          node apps/cli/dist/bin.js run --config examples/sample-journeys/demo.veripath.config.yml --profile passing --allow-server-command
+          node apps/cli/dist/bin.js verify-report .veripath/runs/latest.json || node -e "const fs=require('fs');const ptr=JSON.parse(fs.readFileSync('.veripath/runs/latest.json','utf8'));const {execFileSync}=require('child_process');execFileSync('node',['apps/cli/dist/bin.js','verify-report','.veripath/runs/'+ptr.runId+'/report.json'],{stdio:'inherit'});"
+
+      - name: Package dry run
+        run: pnpm --filter veripath pack --dry-run
+
+      - name: Upload demo verification artifacts
+        if: always() && matrix.node-version == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: veripath-demo-report
+          path: .veripath/runs/
+          if-no-files-found: ignore

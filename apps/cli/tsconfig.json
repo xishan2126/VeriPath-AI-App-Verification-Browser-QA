@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../../packages/core" },
+    { "path": "../../packages/discovery" },
+    { "path": "../../packages/evidence" },
+    { "path": "../../packages/reporter" },
+    { "path": "../../packages/runner" },
+    { "path": "../../packages/mcp" }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

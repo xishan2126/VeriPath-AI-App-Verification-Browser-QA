@@ -1,0 +1,32 @@
+{
+  "name": "@veripath/runner",
+  "version": "0.1.0",
+  "description": "Playwright Chromium browser runner, origin policy enforcement, and trace/network/a11y capture for VeriPath",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@veripath/core": "workspace:*",
+    "@veripath/evidence": "workspace:*",
+    "@veripath/reporter": "workspace:*",
+    "playwright": "1.65.1"
+  }
+}

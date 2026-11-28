@@ -1,0 +1,25 @@
+version: 1
+project:
+  name: static-site
+  baseUrl: http://127.0.0.1:4173
+  allowedOrigins:
+    - http://127.0.0.1:4173
+
+browser:
+  engines: [chromium]
+  defaultTimeoutMs: 5000
+  actionTimeoutMs: 3000
+  viewports:
+    desktop: { width: 1440, height: 900 }
+    mobile: { width: 390, height: 844 }
+
+journeys:
+  - id: index-renders
+    title: Static index page renders main content
+    tags: [smoke]
+    steps:
+      - open: /
+      - expect:
+          visible: main
+      - expect:
+          noHorizontalOverflow: true
