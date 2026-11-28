@@ -40,7 +40,7 @@ AI coding assistants can make a page look finished quickly without proving that 
 
 ### Prerequisites
 
-- Node.js `>=20.0.0`
+- Node.js `>=22.13.0` (required by `pnpm@11.5.1`; compiled CLI targets Node.js `>=20.0.0`)
 - `pnpm` (`11.x`)
 
 ### Build from source & run against the built-in demo fixture
@@ -176,7 +176,7 @@ See [docs/mcp.md](docs/mcp.md) for details and client setup notes.
 
 ## Supported Stack & Known Limitations
 
-- **Node.js:** 20, 22, 24 (verified locally on Node v24.16.0)
+- **Node.js:** 22, 24 tested in CI with `pnpm@11.5.1` (verified locally on Node v24.16.0; compiled CLI targets Node `>=20.0.0`)
 - **Browser engine (v0.1):** Chromium via Playwright `1.65.1` (Firefox and WebKit are deferred)
 - **Accessibility:** Optional `expect.a11y` baseline via `@axe-core/playwright` (automated checks cannot prove full WCAG conformance)
 - **Assurance scope:** A `PASS` result confirms only that configured journeys succeeded against the target environment; it does not certify that an application is bug-free, secure, or production-safe.

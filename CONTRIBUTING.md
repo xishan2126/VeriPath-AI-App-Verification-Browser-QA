@@ -4,7 +4,7 @@ Thank you for contributing to VeriPath!
 
 ## Prerequisites
 
-- Node.js `>=20.0.0`
+- Node.js `>=22.13.0` (required by `pnpm@11.5.1`)
 - `pnpm` (`11.x`)
 
 ## Local Setup
