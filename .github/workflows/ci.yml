@@ -19,8 +19,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +48,8 @@ jobs:
         run: |
           node apps/cli/dist/bin.js doctor --config examples/sample-journeys/demo.veripath.config.yml
           node apps/cli/dist/bin.js run --config examples/sample-journeys/demo.veripath.config.yml --profile passing --allow-server-command
-          node apps/cli/dist/bin.js verify-report .veripath/runs/latest.json || node -e "const fs=require('fs');const ptr=JSON.parse(fs.readFileSync('.veripath/runs/latest.json','utf8'));const {execFileSync}=require('child_process');execFileSync('node',['apps/cli/dist/bin.js','verify-report','.veripath/runs/'+ptr.runId+'/report.json'],{stdio:'inherit'});"
+          RUN_ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('.veripath/runs/latest.json','utf8')).runId)")
+          node apps/cli/dist/bin.js verify-report ".veripath/runs/${RUN_ID}/report.json"
 
       - name: Package dry run
         run: pnpm --filter veripath pack --dry-run
