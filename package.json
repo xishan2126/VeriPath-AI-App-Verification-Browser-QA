@@ -1,6 +1,22 @@
 {
   "name": "veripath-workspace",
   "version": "0.1.0",
+  "description": "Local-first browser QA and Playwright evidence runner for web apps and AI coding agents via MCP.",
+  "keywords": [
+    "playwright",
+    "browser-testing",
+    "qa",
+    "mcp",
+    "ai-agents",
+    "e2e-testing",
+    "typescript"
+  ],
+  "author": "Mohd Zeeshan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xishan2126/VeriPath-AI-App-Verification-Browser-QA.git"
+  },
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.5.1",
