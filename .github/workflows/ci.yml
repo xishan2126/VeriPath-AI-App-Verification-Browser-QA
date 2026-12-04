@@ -56,7 +56,7 @@ jobs:
 
       - name: Upload demo verification artifacts
         if: always() && matrix.node-version == 22
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: veripath-demo-report
           path: .veripath/runs/
