@@ -27,6 +27,6 @@
     "@veripath/core": "workspace:*",
     "@veripath/evidence": "workspace:*",
     "@veripath/reporter": "workspace:*",
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   }
 }
